@@ -126,25 +126,49 @@ var CONTENT = {
       num: '01', title: '3D Sound Source Localization using a Mic Array',
       dates: 'Sep 2025 — Mar 2026', domain: 'Acoustic sensing',
       desc: 'A real-time audio sensing system that detects sound sources and resolves their direction in three dimensions using classical DOA methods over a custom-built microphone array — array geometry and calibration, multi-channel synchronous capture, and a processing chain that holds bearing accuracy on live signals in noisy rooms. This is the project the SSS Defence internship was offered on.',
-      tags: ['Mic array', 'DOA', 'Calibration', 'Python', 'MATLAB']
+      tags: ['Mic array', 'DOA', 'Calibration', 'Python', 'MATLAB'],
+      href: 'https://github.com/Majorwhiskey/3-d-Acoustic-Localization-using-Microphone-array-and-AI-'
     },
     {
       num: '02', title: 'Real-time 3D Radar Tracking & Classification',
       dates: 'Sep 2024 — Nov 2024', domain: 'Radar',
       desc: 'A radar system that tracks moving objects in three dimensions and classifies them by their distinct return signatures — range–Doppler processing, track association across frames, and a feature-based classifier separating object types in real time.',
-      tags: ['Radar', 'Range–Doppler', 'Tracking', 'Classification', 'Python']
+      tags: ['Radar', 'Range–Doppler', 'Tracking', 'Classification', 'Python'],
+      href: 'https://github.com/Majorwhiskey/Real-time-3D-radar-tracking-and-classification-system'
     },
     {
       num: '03', title: 'Theoros — Encrypted GPS Logger with LoRa Telemetry',
       dates: 'Oct 2026', domain: 'PCB design / embedded',
       desc: 'A USB-powered GPS tracker designed end to end on the ESP32-S3: a 4-layer KiCad board built for single-sided machine assembly, with a u-blox SAM-M10Q GNSS module, an RFM95W radio on 866 MHz, microSD logging and an OLED. RF and USB traces were checked for impedance against the fab’s stackup. Separate tracker and receiver firmware send fixes over LoRa and log them to SD, both encrypted and authenticated with AES-128-CCM and per-tracker keys, plus NTP time, log download and OTA over WiFi. Design and firmware are complete; the board has not been fabricated yet.',
-      tags: ['ESP32-S3', 'KiCad', '4-layer PCB', 'LoRa', 'GNSS', 'AES-CCM', 'C++']
+      tags: ['ESP32-S3', 'KiCad', '4-layer PCB', 'LoRa', 'GNSS', 'AES-CCM', 'C++'],
+      href: 'https://github.com/Majorwhiskey/gps-lora'
     },
     {
       num: '04', title: 'Mic-Array Validation Test Rig — ESP32 I2S PDM / TDM',
       dates: '2025 — 2026', domain: 'Embedded / validation',
       desc: 'A complete test rig, built single-handedly, to validate custom mic arrays over ESP32 I2S PDM capture. The classic ESP32 exposes a single I2S receive channel, which caps you at one PDM microphone; moving capture to TDM let the rig read several mics at once and made array validation possible without external hardware.',
       tags: ['ESP32', 'I2S / PDM', 'TDM', 'C', 'Firmware']
+    },
+    {
+      num: '05', title: 'GNSS-GUARD — Low-cost GPS Jamming & Spoofing Detector',
+      dates: 'Oct 2026 — Present', domain: 'GNSS / embedded ML',
+      desc: 'A detector that asks how much GPS jamming and spoofing detection a hobby-grade u-blox NEO-M8 receiver and a ₹400 ESP32 can do. The receiver streams UBX binary to the ESP32, which pulls signal-quality and consistency features every second — C/N0 against elevation, common-mode C/N0 shifts, pseudorange residuals, clock and position jumps, AGC and jamming indicators — for a small on-device model, measured against the receiver’s own spoof flags. The logger, feature pipeline (with matching Python and on-device C++ versions checked against each other), synthetic attack injection and baseline detectors are built and tested; it is now in data collection, so no model has been trained yet.',
+      tags: ['ESP32', 'u-blox UBX', 'GNSS', 'Feature engineering', 'TinyML', 'C++', 'Python'],
+      href: 'https://github.com/Majorwhiskey/GNSS-GUARD'
+    },
+    {
+      num: '06', title: 'pogo-pin — Hardware Workbench CLI for AI Agents',
+      dates: 'Oct 2026 — Nov 2026', domain: 'Tooling / embedded',
+      desc: 'A Rust CLI and MCP server that lets AI coding agents flash, reset, monitor and probe ESP32 boards on their own. Serial monitors are built for a human at a keyboard: they stream forever, need a keypress to exit and emit ANSI-coloured text. Every pogo command terminates, returns structured JSON and uses meaningful exit codes, and a panic comes back symbolized to file and line, so an agent can run edit → build → flash → read result → fix without a human pasting logs. v0.1.0 ships prebuilt binaries for Linux, macOS and Windows; flashing, capture, panic decoding and the MCP server are tested on real ESP32, ESP32-S3, C3 and C6 boards, and a Raspberry Pi Pico probe for GPIO, I2C and INA226 current measurement is tested against a simulator while it waits for hardware.',
+      tags: ['Rust', 'ESP32', 'MCP', 'CLI', 'Serial / JSON', 'RP2040'],
+      href: 'https://github.com/Majorwhiskey/pogo-pin'
+    },
+    {
+      num: '07', title: 'Hunter Tripper — BLE Navigation Pod for a Motorcycle',
+      dates: 'Nov 2026 — Present', domain: 'Embedded / BLE',
+      desc: 'A handlebar pod for a Royal Enfield Hunter 350 that mirrors Google Maps turn-by-turn directions from an Android phone onto a round TFT. A Kotlin companion app reads the Maps navigation notification and sends it over BLE to an ESP32-S3 running PlatformIO firmware, using a versioned BLE protocol with byte-exact test vectors shared by the app and firmware tests. If Google changes the notification layout, the pod falls back to text-only or a “no data” screen instead of failing. The firmware builds and passes host tests and is waiting on the board; the Android app is in progress.',
+      tags: ['ESP32-S3', 'BLE', 'Kotlin', 'Android', 'TFT', 'PlatformIO'],
+      href: 'https://github.com/Majorwhiskey/Tripper-Pod'
     }
   ].map(function (p) {
     p.tags = p.tags.map(function (t) { return { label: t }; });
@@ -158,10 +182,10 @@ var CONTENT = {
       ['Digital back-end architecture', 3] ] },
     { name: 'Embedded & signals', items: [
       ['ESP32', 5], ['Raspberry Pi', 4], ['Arduino', 4], ['I2S / PDM / TDM audio', 4],
-      ['KiCad · 4-layer PCB design', 3], ['LoRa & GNSS', 3],
+      ['KiCad · 4-layer PCB design', 3], ['LoRa & GNSS', 3], ['BLE', 3],
       ['Signal processing · DOA', 3], ['Soldering & firmware flashing', 5] ] },
     { name: 'Languages & tools', items: [
-      ['C', 4], ['Python', 4], ['MATLAB', 3], ['Verilog (basics)', 2], ['Linux', 3], ['Audacity', 3] ] },
+      ['C', 4], ['Python', 4], ['C++', 3], ['Rust', 2], ['MATLAB', 3], ['Verilog (basics)', 2], ['Linux', 3], ['Audacity', 3] ] },
     { name: 'Networking', items: [
       ['DHCP', 3], ['Static IP & subnet masking', 3], ['Ethernet data transfer', 3] ] }
   ].map(function (g) {
@@ -179,7 +203,7 @@ var CONTENT = {
     { k: 'Email', v: 'Amoghukkadgatri@gmail.com', href: 'mailto:Amoghukkadgatri@gmail.com' },
     { k: 'Phone', v: '+91 76760 83752', href: 'tel:+917676083752' },
     { k: 'LinkedIn', v: 'linkedin.com/in/amoghukkadgatri', href: 'https://www.linkedin.com/in/amoghukkadgatri' },
-    { k: 'GitHub', v: 'github.com/amoghukkadgatri', href: 'https://github.com/amoghukkadgatri' }
+    { k: 'GitHub', v: 'github.com/Majorwhiskey', href: 'https://github.com/Majorwhiskey' }
   ]
 };
 
@@ -300,7 +324,7 @@ function template(C) {
       </div>
       <div class="cols-2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 3vw, 44px); margin-top: clamp(36px, 5vh, 60px); max-width: 860px;">
         <p class="rv" style="opacity: 0; transform: translateY(20px); transition: transform .95s cubic-bezier(.16,1,.3,1), opacity .95s; margin: 0; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.7; color: #6B6E6A;">Right now that means acoustic counter-UAS: I own the sensing hardware from array build through measurement. I built the microphone arrays for the first prototype on Raspberry Pi 4 — array geometry, sensor selection and multi-protocol capture — and adapted a triangulation-based localization approach so the team’s classical and physics-based algorithms run on live multi-channel data. When the off-the-shelf path ran out I built my own: the classic ESP32 gives you one I2S RX channel, so I moved capture to TDM and built the rig that validates the custom arrays. Now I’m part of the team synchronizing packets, data and time across multiple arrays.</p>
-        <p class="rv" style="opacity: 0; transform: translateY(20px); transition: transform .95s cubic-bezier(.16,1,.3,1), opacity .95s; transition-delay: .09s; margin: 0; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.7; color: #6B6E6A;">Alongside it, I design boards end to end — most recently Theoros, a 4-layer ESP32-S3 GPS logger with encrypted LoRa telemetry, taken from schematic and routing through to firmware (<a href="#projects">see Projects</a>). I came to the role through a final-year 3D sound source localization project, and it still shapes how I work: measure first, then trust the maths.</p>
+        <p class="rv" style="opacity: 0; transform: translateY(20px); transition: transform .95s cubic-bezier(.16,1,.3,1), opacity .95s; transition-delay: .09s; margin: 0; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.7; color: #6B6E6A;">Alongside it, I design boards end to end — most recently Theoros, a 4-layer ESP32-S3 GPS logger with encrypted LoRa telemetry, taken from schematic and routing through to firmware — and build the tools around them: a GPS jamming and spoofing detector on an ESP32, and pogo-pin, a CLI that lets AI agents flash and debug ESP32 boards on their own (<a href="#projects">see Projects</a>). I came to the role through a final-year 3D sound source localization project, and it still shapes how I work: measure first, then trust the maths.</p>
       </div>
       <div class="rv facts" style="opacity: 0; transform: translateY(20px); transition: transform .95s cubic-bezier(.16,1,.3,1), opacity .95s; transition-delay: .16s; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: clamp(36px, 5vh, 56px); max-width: 860px; border-top: 1px solid rgba(25,24,23,0.16); padding-top: 22px;">
         <span><span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B6E6A;">Base</span><span style="display: block; margin-top: 8px; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px;">Hubballi, KA</span></span>
@@ -370,7 +394,7 @@ function template(C) {
         <div class="rv" style="opacity: 0; transform: translateY(110%); transition: transform 1s cubic-bezier(.16,1,.3,1), opacity 1s; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B6E6A;"><span style="color: var(--accent);">(05)</span> &nbsp;<span class="scr">Projects</span></div>
       </div>
       <div class="skew" style="overflow: hidden; margin-top: 22px; will-change: transform;">
-        <div class="rv" style="opacity: 0; transform: translateY(110%); transition: transform 1.1s cubic-bezier(.16,1,.3,1), opacity 1.1s; transition-delay: .08s; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(34px, 5vw, 72px); line-height: 1.05; letter-spacing: -0.02em;">Six builds, <em style="font-style: italic; color: var(--accent);">to hardware.</em></div>
+        <div class="rv" style="opacity: 0; transform: translateY(110%); transition: transform 1.1s cubic-bezier(.16,1,.3,1), opacity 1.1s; transition-delay: .08s; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(34px, 5vw, 72px); line-height: 1.05; letter-spacing: -0.02em;">Seven builds, <em style="font-style: italic; color: var(--accent);">to hardware.</em></div>
       </div>
     </div>
 
@@ -402,6 +426,7 @@ function template(C) {
                 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B6E6A; border: 1px solid rgba(25,24,23,0.22); border-radius: 999px; padding: 7px 12px;">${t.label}</span>
               `; }).join("")}
             </div>
+            ${p.href ? `<a href="${p.href}" target="_blank" rel="noopener" style="align-self: flex-start; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--accent);">View source &#8599;</a>` : ''}
           </div>
         `; }).join("")}
       </div>
