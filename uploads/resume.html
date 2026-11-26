@@ -57,7 +57,7 @@
     <h1 class="serif">Amogh Ukkadgatri</h1>
     <div class="contact">
       Hubballi / Bengaluru, India · +91 76760 83752<br>
-      Amoghukkadgatri@gmail.com · <a href="https://amoghukkadgatri.vercel.app/">amoghukkadgatri.vercel.app</a> · <a href="https://www.linkedin.com/in/amoghukkadgatri">LinkedIn</a> · <a href="https://github.com/amoghukkadgatri">GitHub</a>
+      Amoghukkadgatri@gmail.com · <a href="https://amoghukkadgatri.vercel.app/">amoghukkadgatri.vercel.app</a> · <a href="https://www.linkedin.com/in/amoghukkadgatri">LinkedIn</a> · <a href="https://github.com/Majorwhiskey">GitHub</a>
     </div>
   </header>
   <div class="tagline">Electronics &amp; Communication Engineer · Embedded Systems · RF &amp; Signal Processing</div>
@@ -65,7 +65,7 @@
 
   <section>
     <h2 class="serif">SUMMARY</h2>
-    <p>Hardware engineer in defence R&amp;D at SSS Defence, working on acoustic counter-UAS: microphone arrays, embedded capture firmware, the test rigs that qualify them, and packet, data and time synchronization across multiple arrays. Designs boards end to end, from 4-layer KiCad layout to encrypted LoRa firmware. Suited to regulated, high-reliability defence and aerospace work.</p>
+    <p>Hardware engineer in defence R&amp;D at SSS Defence on acoustic counter-UAS: microphone arrays, capture firmware, the rigs that qualify them, and packet, data and time sync across arrays. Designs boards end to end, from 4-layer KiCad layout to encrypted LoRa firmware, plus GNSS spoofing detection and hardware tooling for AI agents. Suited to high-reliability defence and aerospace work.</p>
   </section>
 
   <section>
@@ -89,27 +89,39 @@
     <h2 class="serif">SELECTED PROJECTS</h2>
     <div class="proj">
       <div class="row"><span class="t">3D Sound Source Localization using a Mic Array</span><span class="date">Sep 2025 – Mar 2026</span></div>
-      <p>Real-time audio sensing system that detects sound sources and resolves their direction in three dimensions using classical DOA methods over a custom-built microphone array — array geometry and calibration, multi-channel synchronous capture and a processing chain that holds bearing accuracy on live signals in noisy rooms. The work this internship was offered on.</p>
+      <p>Real-time 3D direction finding with classical DOA over a custom mic array — geometry, calibration and synchronous multi-channel capture, holding bearing accuracy on live signals in noisy rooms. The work this internship was offered on.</p>
     </div>
     <div class="proj">
       <div class="row"><span class="t">Real-time 3D Radar Tracking &amp; Classification System</span><span class="date">Sep – Nov 2024</span></div>
-      <p>Radar system that tracks moving objects in three dimensions and classifies them by their distinct return signatures — range–Doppler processing, track association across frames and a feature-based classifier separating object types in real time.</p>
+      <p>3D tracking and classification by return signature: range–Doppler, frame-to-frame track association, real-time classifier.</p>
     </div>
     <div class="proj">
       <div class="row"><span class="t">Theoros — Encrypted GPS Logger with LoRa Telemetry</span><span class="date">Oct 2026</span></div>
-      <p>Designed a USB-powered ESP32-S3 GPS tracker end to end: a 4-layer KiCad board built for machine assembly, with a u-blox SAM-M10Q GNSS module, RFM95W 866 MHz LoRa radio, microSD and OLED, and impedance-checked RF and USB traces. Wrote the tracker and receiver firmware: LoRa telemetry and SD logs encrypted and authenticated with AES-128-CCM, plus WiFi NTP time and OTA. Ready for fabrication.</p>
+      <p>ESP32-S3 GPS tracker designed end to end: 4-layer KiCad board with u-blox SAM-M10Q, RFM95W 866 MHz LoRa, microSD and OLED, impedance-checked RF/USB traces; tracker/receiver firmware with AES-128-CCM encrypted telemetry, NTP and OTA. Ready for fab.</p>
     </div>
     <div class="proj">
       <div class="row"><span class="t">Mic-Array Validation Test Rig — ESP32 I2S PDM / TDM</span><span class="date">2025 – 26</span></div>
-      <p>Built a complete test rig single-handedly to validate custom mic arrays over ESP32 I2S PDM capture, solving the classic ESP32's single-RX-channel limit by moving to TDM.</p>
+      <p>Built single-handedly to validate custom mic arrays, moving capture to TDM to beat the classic ESP32's single I2S RX channel.</p>
+    </div>
+    <div class="proj">
+      <div class="row"><span class="t">GNSS-GUARD — Low-cost GPS Jamming &amp; Spoofing Detector</span><span class="date">Oct 2026 – Present</span></div>
+      <p>u-blox NEO-M8 feeds UBX to an ESP32 that extracts per-second C/N0, residual, clock-jump and AGC features for an on-device model. Built the logger, Python and C++ feature pipelines with parity tests, attack injection and baseline detectors; now collecting data.</p>
+    </div>
+    <div class="proj">
+      <div class="row"><span class="t">pogo-pin — Hardware Workbench CLI for AI Agents</span><span class="date">Oct – Nov 2026</span></div>
+      <p>Rust CLI and MCP server that lets AI coding agents flash, monitor and debug ESP32 boards: every command terminates, returns JSON with meaningful exit codes, and symbolizes panics to file and line. v0.1.0 released for Linux, macOS and Windows; tested on ESP32, S3, C3 and C6.</p>
+    </div>
+    <div class="proj">
+      <div class="row"><span class="t">Hunter Tripper — BLE Navigation Pod for a Motorcycle</span><span class="date">Nov 2026 – Present</span></div>
+      <p>Mirrors Google Maps turn-by-turn from a Kotlin Android app over BLE to an ESP32-S3 round-TFT handlebar pod.</p>
     </div>
   </section>
 
   <section>
     <h2 class="serif">SKILLS</h2>
     <div class="skills">
-      <b>Languages &amp; tools</b><span>C, Python, MATLAB, Verilog (basics), KiCad, Audacity, Linux</span>
-      <b>Hardware &amp; embedded</b><span>ESP32 / ESP32-S3, Raspberry Pi, Arduino, 8051, I2S / PDM / TDM audio, LoRa, GNSS, 4-layer PCB design, sensors, op-amps, MOSFETs, transistors, soldering and firmware flashing</span>
+      <b>Languages &amp; tools</b><span>C, C++, Python, Rust (working), MATLAB, Verilog (basics), KiCad, Audacity, Linux</span>
+      <b>Hardware &amp; embedded</b><span>ESP32 / ESP32-S3, Raspberry Pi, Arduino, 8051, I2S / PDM / TDM audio, LoRa, GNSS, BLE, 4-layer PCB design, sensors, op-amps, MOSFETs, transistors, soldering and firmware flashing</span>
       <b>Systems &amp; RF</b><span>Link-budget &amp; detection analysis, antenna/array design, full-wave EM simulation, digital back-end architecture, multi-board layout, signal processing</span>
       <b>Networking</b><span>DHCP, static IP, subnet masking, Ethernet data transfer</span>
     </div>
